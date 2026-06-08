@@ -1,0 +1,14 @@
+#--Port scanner
+import socket
+user_ip=input("please enter the target_ip:")
+user_start_port=int(input("please what is the first port:"))
+user_end_port=int(input("please what is the last port:"))
+for ports in range(user_start_port, user_end_port+1):
+    soc=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+    soc.settimeout(1)
+    con=soc.connect_ex((user_ip, ports))
+    if con==0:
+        print(f"port:{ports} is OPEN")
+    else:
+        print(f"port:{ports} is CLOSED")
+    soc.close()
